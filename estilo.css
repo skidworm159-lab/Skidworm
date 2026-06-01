@@ -1,0 +1,115 @@
+/* --- Estilos Globales y Responsividad --- */
+html {
+    box-sizing: border-box;
+    font-size: 16px; /* Base para rem */
+}
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f3; /* Fondo claro sutil */
+    padding: 1rem;
+}
+
+/* --- Contenedor Principal --- */
+.calculadora {
+    background-color: #1c1c1c; /* Color de fondo oscuro sutil */
+    width: 100%;
+    max-width: 340px; /* Tamaño máximo responsivo */
+    padding: 1.5rem;
+    border-radius: 2rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Pantalla --- */
+.pantalla {
+    width: 100%;
+    height: 5rem;
+    background-color: #1c1c1c;
+    color: white;
+    font-size: 3.5rem;
+    text-align: right;
+    border: none;
+    padding: 0 1rem;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+/* --- Rejilla del Teclado (4 columnas) --- */
+.teclado {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem; /* Espaciado uniforme para evitar empalmes */
+}
+
+/* --- Estilo Base de Botones (CIRCULARES PERFECTOS) --- */
+button {
+    /* CLAVE DEL ARREGLO: Fuerzan un cuadrado perfecto antes de redondear */
+    aspect-ratio: 1 / 1; 
+    width: 100%; /* Ocupan todo el ancho de la celda de la rejilla */
+    height: auto; /* Se calcula automáticamente para mantener 1:1 */
+    
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 50%; /* Perfectamente circulares */
+    cursor: pointer;
+    background-color: #333333; /* Color gris oscuro estándar */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button:active {
+    background-color: #444444;
+    transform: scale(0.95); /* Efecto de presionar */
+}
+
+/* --- Variaciones de Color --- */
+.operador {
+    background-color: #ff9f0a; /* Naranja brillante */
+}
+.operador:active {
+    background-color: #ffb347;
+}
+
+.accion {
+    background-color: #a5a5a5; /* Gris claro */
+    color: black;
+}
+.accion:active {
+    background-color: #c0c0c0;
+}
+
+.math {
+    background-color: #505050; /* Gris medio para funciones de potencia */
+    color: white;
+    font-size: 1.25rem;
+}
+.math:active {
+    background-color: #666666;
+}
+
+/* --- Botón Igual (Abarca 4 columnas al final) --- */
+.igual {
+    grid-column: span 4;
+    border-radius: 2rem; /* Bordes redondeados pero alargado */
+    background-color: #ff9f0a;
+    aspect-ratio: auto; /* Desactiva el 1:1 para este botón alargado */
+    height: 3rem; /* Altura fija para que no sea gigante */
+    margin-top: 0.5rem;
+    font-weight: bold;
+}
+.igual:active {
+    background-color: #ffb347;
+}
